@@ -1,59 +1,34 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Расписание занятий группы ИП-23-3р1">
-  <title>Расписание — ИП-23-3р1</title>
-  <style>
-    :root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#17253b;--text:#eef4ff;--muted:#9aabc4;--accent:#79a9ff;--line:#263750;--green:#8de0bd}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#263c65 0,transparent 42%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
-    .wrap{width:min(760px,100%);margin:auto;padding:24px 16px 48px}.top{padding:22px 20px;border:1px solid #304665;border-radius:24px;background:linear-gradient(135deg,#1a2b46,#121c2e 70%);box-shadow:0 18px 55px #0004}
-    .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#a9c5ff;font-weight:700}.title{font-size:clamp(27px,7vw,40px);line-height:1.1;margin:8px 0}.sub{margin:8px 0 0;color:var(--muted);font-size:14px}
-    .controls{display:flex;gap:8px;margin:18px 0 12px}.tab{flex:1;border:1px solid var(--line);border-radius:14px;padding:12px 8px;background:var(--panel);color:var(--muted);font-weight:700;font-size:15px}.tab[aria-pressed=true]{background:var(--accent);color:#071326;border-color:var(--accent)}
-    .search{width:100%;border:1px solid var(--line);border-radius:14px;background:#111d30;color:var(--text);padding:13px 15px;font:inherit;outline:none}.search:focus{border-color:var(--accent)}
-    .hint{color:var(--muted);font-size:12px;margin:10px 2px 18px}.day{margin:18px 0}.day-head{display:flex;align-items:center;justify-content:space-between;margin:0 2px 9px}.day h2{font-size:17px;margin:0}.day-count{font-size:12px;color:var(--muted)}
-    .lesson{display:grid;grid-template-columns:68px 1fr;gap:12px;padding:14px;margin:8px 0;border:1px solid var(--line);border-radius:17px;background:linear-gradient(110deg,#15243a,#111c2e);box-shadow:0 5px 18px #0002}.time{font-size:17px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums;padding-top:1px}.subject{font-weight:650;font-size:14px;line-height:1.4}.details{margin-top:7px;color:var(--muted);font-size:12px}.empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.footer{text-align:center;color:#7588a4;font-size:12px;margin-top:28px}
-    @media(min-width:600px){.wrap{padding-top:38px}.lesson{grid-template-columns:82px 1fr;padding:17px}.subject{font-size:15px}}
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header class="top"><div class="eyebrow">Учебное расписание</div><h1 class="title">ИП-23-3р1</h1><p class="sub">Занятия по дням недели · удобно на телефоне</p></header>
-    <nav class="controls" aria-label="Выбор недели"><button class="tab" data-week="I" aria-pressed="true">I неделя</button><button class="tab" data-week="II" aria-pressed="false">II неделя</button></nav>
-    <input class="search" id="search" type="search" placeholder="Поиск по предмету, преподавателю или аудитории…" aria-label="Поиск по расписанию">
-    <p class="hint">Показываются только пары, указанные в исходном расписании.</p>
-    <section id="schedule" aria-live="polite"></section>
-    <footer class="footer">ИП-23-3р1 · расписание 4 курса, 8 триместра</footer>
-  </main>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1220"><title>Расписание — ИП-23-3р1</title>
+<style>
+:root{--bg:#0b1220;--card:#141f33;--line:#293a55;--text:#eef4ff;--muted:#a5b3c9;--accent:#80adff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#1b3155 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}header{padding:28px 24px;margin:12px 0 22px;background:linear-gradient(135deg,#172943,#121c2e);border:1px solid var(--line);border-radius:26px}
+.kicker{color:#a9c4ff;font-size:13px;font-weight:800;letter-spacing:.16em}h1{font-size:clamp(30px,8vw,44px);margin:8px 0}.sub{color:var(--muted);margin:0}
+.day{margin:18px 0;background:rgba(20,31,51,.94);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.day h2{font-size:20px;margin:0;padding:15px 18px;background:#192943;border-bottom:1px solid var(--line)}
+.lesson{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:16px 18px;border-bottom:1px solid #26354b}.lesson:last-child{border:0}
+.time{color:#a9c4ff;font-weight:800;font-variant-numeric:tabular-nums}.subject{font-weight:650}.details{color:var(--muted);font-size:14px;margin-top:5px}
+.empty{padding:16px 18px;color:var(--muted)}footer{text-align:center;color:#7f8ea6;padding:22px 0;font-size:14px}
+@media(max-width:420px){main{padding:14px 12px 36px}header{padding:23px 19px}.lesson{grid-template-columns:68px 1fr;padding:14px}}
+</style></head><body><main>
+<header><div class="kicker">УЧЕБНОЕ РАСПИСАНИЕ</div><h1>ИП-23-3р1</h1><p class="sub">Расписание занятий на неделю</p></header>
+<div id="schedule"></div><footer>ИП-23-3р1</footer></main>
 <script>
-const days=['Понедельник','Вторник','Среда','Четверг','Пятница'];
-let week='I'; let data=[];
-const root=document.querySelector('#schedule');
-function fmt(t){return t.length===3?`${t[0]}:${t.slice(1)}`:`${t.slice(0,2)}:${t.slice(2)}`}
-function render(){
- const q=document.querySelector('#search').value.trim().toLocaleLowerCase('ru');
- root.innerHTML=''; let found=0;
- for(const day of days){
-  const lessons=data.filter(x=>x.day===day&&x.week===week&&(!q||`${x.lesson} ${x.time}`.toLocaleLowerCase('ru').includes(q)));
-  if(!lessons.length) continue; found+=lessons.length;
-  const section=document.createElement('section'); section.className='day';
-  const head=document.createElement('div');head.className='day-head';
-  const h=document.createElement('h2');h.textContent=day;const count=document.createElement('span');count.className='day-count';count.textContent=`${lessons.length} ${lessons.length===1?'пара':lessons.length<5?'пары':'пар'}`;
-  head.append(h,count);section.append(head);
-  lessons.sort((a,b)=>a.time.localeCompare(b.time));
-  for(const item of lessons){const card=document.createElement('article');card.className='lesson';
-   const time=document.createElement('div');time.className='time';time.textContent=fmt(item.time);
-   const content=document.createElement('div');const subject=document.createElement('div');subject.className='subject';subject.textContent=item.lesson;
-   content.append(subject);card.append(time,content);section.append(card);
-  }root.append(section);
+const schedule=[{"day": "Понедельник", "lessons": [["08:30", "Распознавание образов и обработка изображений — лабораторная", "Байназарова И.К.", "320Гл"], ["09:35", "Разработка смарт-контрактов и приложений для распределения ресурсов — лабораторная", "Асилова Э.А.", "320Гл"], ["11:45", "Разработка мобильных приложений на базе iOS — лекция", "Момбекова С.", "320Гл"], ["14:00", "Информационные системы в бизнесе — лабораторная", "Асилова Э.А.", "320Гл"]]}, {"day": "Вторник", "lessons": [["09:35", "Распознавание образов и обработка изображений — лекция", "Тагай Г.К.", "705Г"], ["11:45", "Разработка мобильных приложений на базе iOS — лабораторная", "Елемесова А.", "311Гл"]]}, {"day": "Среда", "lessons": [["09:35", "Распознавание образов и обработка изображений — лабораторная", "Байназарова И.К.", "710Г"], ["11:45", "Разработка смарт-контрактов и приложений для распределения ресурсов — лабораторная", "Асилова Э.А.", "710Г"], ["12:50", "Разработка смарт-контрактов и приложений для распределения ресурсов — лекция", "Иманбаева А.Б.", "606Г"], ["14:00", "Информационные системы в бизнесе — лекция", "Калбаева А.Т.", "808Г"]]}, {"day": "Четверг", "lessons": [["08:30", "Информационные системы в бизнесе — лекция", "Калбаева А.Т.", "706Г"], ["10:40", "Информационные системы в бизнесе — лабораторная", "Асилова Э.А.", "311Гл"], ["12:50", "Разработка мобильных приложений на базе iOS — лекция", "Момбекова С.", "706Г"]]}, {"day": "Пятница", "lessons": [["08:30", "Разработка смарт-контрактов и приложений для распределения ресурсов — лекция", "Иманбаева А.Б.", "706Г"], ["10:40", "Распознавание образов и обработка изображений — лекция", "Тагай Г.К.", "708Г"], ["11:45", "Разработка мобильных приложений на базе iOS — лабораторная", "Елемесова А.", "708Г"], ["14:00", "Разработка мобильных приложений на базе iOS — лабораторная", "Елемесова А.", "708Г"]]}];
+const root=document.getElementById('schedule');
+for(const day of schedule){
+ const section=document.createElement('section');section.className='day';
+ const heading=document.createElement('h2');heading.textContent=day.day;section.appendChild(heading);
+ if(!day.lessons.length){const p=document.createElement('div');p.className='empty';p.textContent='Занятий нет';section.appendChild(p)}
+ for(const [time,subject,teacher,room] of day.lessons){
+  const item=document.createElement('article');item.className='lesson';
+  const t=document.createElement('div');t.className='time';t.textContent=time;
+  const body=document.createElement('div');const s=document.createElement('div');s.className='subject';s.textContent=subject;
+  const d=document.createElement('div');d.className='details';d.textContent='Преподаватель: '+teacher+' · Аудитория: '+room;
+  body.append(s,d);item.append(t,body);section.appendChild(item);
  }
- if(!found){const e=document.createElement('div');e.className='empty';e.textContent=q?'Ничего не найдено. Попробуйте изменить запрос.':'В этой неделе пары в исходном файле не указаны.';root.append(e)}
+ root.appendChild(section);
 }
-fetch('./data.json').then(r=>r.json()).then(d=>{data=d;render()}).catch(()=>{root.textContent='Не удалось загрузить расписание. Обновите страницу.'});
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{week=b.dataset.week;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()}));
-document.querySelector('#search').addEventListener('input',render);
-</script>
-</body>
-</html>
+</script></body></html>
